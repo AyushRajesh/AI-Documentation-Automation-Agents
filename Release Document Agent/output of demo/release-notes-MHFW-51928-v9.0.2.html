@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Release Notes: 9.0.2 - MHFW-51928</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        h2 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            border-bottom: 4px solid #667eea;
+            padding-bottom: 10px;
+        }
+        h3 {
+            color: #34495e;
+            font-size: 1.8em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            border-left: 5px solid #667eea;
+            padding-left: 15px;
+        }
+        .metadata {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 5px solid #764ba2;
+        }
+        .metadata p {
+            margin: 8px 0;
+            font-size: 1.05em;
+        }
+        .metadata strong {
+            color: #2c3e50;
+            display: inline-block;
+            min-width: 140px;
+        }
+        .metadata a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .metadata a:hover {
+            text-decoration: underline;
+        }
+        p {
+            margin: 15px 0;
+            text-align: justify;
+        }
+        ol, ul {
+            margin: 15px 0;
+            padding-left: 30px;
+        }
+        li {
+            margin: 10px 0;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            color: #e74c3c;
+            font-size: 0.9em;
+        }
+        a {
+            color: #667eea;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        .badge-closed {
+            background: #d4edda;
+            color: #155724;
+        }
+        .badge-high {
+            background: #fff3cd;
+            color: #856404;
+        }
+        .section {
+            margin: 30px 0;
+        }
+        .highlight {
+            background: #fff9e6;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+        .success {
+            background: #d4edda;
+            padding: 15px;
+            border-left: 4px solid #28a745;
+            border-radius: 4px;
+            margin: 15px 0;
+        }
+        hr {
+            border: none;
+            border-top: 2px solid #e0e0e0;
+            margin: 30px 0;
+        }
+        .footer {
+            text-align: center;
+            color: #7f8c8d;
+            font-style: italic;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #e0e0e0;
+        }
+        strong {
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Release Notes: 9.0.2</h2>
+        
+        <div class="metadata">
+            <p><strong>JIRA Ticket:</strong> <a href="https://jira.mediware.com/browse/MHFW-51928" target="_blank">MHFW-51928</a></p>
+            <p><strong>Release Date:</strong> November 30, 2025</p>
+            <p><strong>Version:</strong> 9.0.2</p>
+            <p><strong>Status:</strong> <span class="badge badge-closed">Closed</span></p>
+            <p><strong>Priority:</strong> <span class="badge badge-high">2 - High</span></p>
+            <p><strong>Contributors:</strong> Ayush Chourasia (Developer), Andrew Padesky (Reporter)</p>
+        </div>
+
+        <div class="section">
+            <h3>Overview</h3>
+            <p>This release introduces a new Subscriptions management feature within the Workflow Wizard (WFW) Setup module. The feature adds a dedicated "Subscriptions" subpage to the WFW Edit page, enabling users to view and manage WFW subscriptions with enhanced search capabilities, list view grid, and role-based security controls. The Subscriptions tab is visible only to HMS group users by default, while remaining hidden for custom groups to ensure controlled access.</p>
+        </div>
+
+        <div class="section">
+            <h3>Key Changes</h3>
+            <ol>
+                <li><strong>New Subscriptions Subpage in WFW Edit</strong> - Added a "Subscriptions" tab (last in sort order) featuring search filters, list view grid with checkboxes, Program and Status columns, and File menu with Print/Close options.</li>
+                
+                <li><strong>Database View Enhancement</strong> - Created <code>vw_WH_UtilitySubscriptionsList.sql</code> view to support WFW subscriptions listing by leveraging the new <code>TriggerEventTypeSubscription</code> child table with VendorID and TriggerEventTypeID associations.</li>
+                
+                <li><strong>Metadata Scripts for Page Setup</strong> - Added <code>Metadata9020007_MHFW-51928.sql</code> to create the Subscriptions subpage and <code>PostMetadata9020002_MHFW-51928.sql</code> to configure visibility permissions.</li>
+                
+                <li><strong>Role-Based Access Control</strong> - Implemented security enforcement where the Subscriptions subtab is hidden by default in custom groups but visible in the HMS (Human Services) group, with Program dropdown enforcing role security.</li>
+                
+                <li><strong>Search Result Grid Updates</strong> - Modified <code>ctrlSearchResultGrid.ascx.cs</code> to support subscription list view with properties: ShowCheckBoxColumn, ShowBothPartsAlways, ExecuteDefaultSearch, SortExpression (Program), and SortAscending (true).</li>
+                
+                <li><strong>Test Automation Coverage</strong> - Added <code>TestUtilitiesWFWSubscriptionsListView.cs</code> for automated regression testing of the Subscriptions list view functionality.</li>
+            </ol>
+        </div>
+
+        <div class="section">
+            <h3>Breaking Changes</h3>
+            <div class="success">
+                <strong>None.</strong> This is an isolated feature addition with no impact on existing functionality.
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>Upgrade Instructions</h3>
+            <ol>
+                <li>Deploy version 9.0.2 to target environment - database metadata scripts will execute automatically during upgrade process.</li>
+                
+                <li>Verify HMS group users can access the new "Subscriptions" tab in WFW Edit page (available as the last tab in sort order).</li>
+                
+                <li>Confirm custom group users do not see the Subscriptions tab by default - visibility can be enabled per group if needed via security configuration.</li>
+            </ol>
+        </div>
+
+        <div class="section">
+            <h3>Bug Fixes</h3>
+            <p><strong>N/A</strong> - This is a new feature story, not a bug fix release.</p>
+        </div>
+
+        <div class="section">
+            <h3>Known Issues and Workarounds</h3>
+            <p>No known issues reported during QA validation on test environment <code>hssqaautomation-eng2.wellsky.com/qa-latest-03</code>.</p>
+        </div>
+
+        <div class="section">
+            <h3>Further Considerations</h3>
+            <ol>
+                <li><strong>Custom Group Access</strong> - Should custom groups require access to WFW Subscriptions, manual security configuration will be needed. Evaluate business requirements before enabling access for non-HMS groups.</li>
+                
+                <li><strong>Status Code Lookup</strong> - The Status column uses lookup code <code>WFWSubscriptionStatusCode</code>. Ensure this lookup is properly configured in target environments for accurate status display.</li>
+                
+                <li><strong>Performance Monitoring</strong> - Monitor performance of <code>vw_WH_UtilitySubscriptionsList</code> view in production environments with large subscription datasets to ensure optimal response times.</li>
+            </ol>
+        </div>
+
+        <div class="section">
+            <h3>Related PRs and Issues</h3>
+            <ul>
+                <li><strong>PR #17185</strong> - mediwareinc/HSS.HS.HumanServices: Main development implementation (merged to master)</li>
+                <li><strong>PR #1486</strong> - mediwareinc/HSS.Vega.HumanServices: Test automation implementation (UtilitiesRegression-Sprint-237-22)</li>
+                <li><strong>Subtasks Completed</strong> (4/4):
+                    <ul>
+                        <li>MHFW-52528: Analysis</li>
+                        <li>MHFW-52529: Development</li>
+                        <li>MHFW-52598: Unit Test</li>
+                        <li>MHFW-52599: Test Case creation, execution and automation</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            Generated for AI Agent Innovators Challenge 2025
+        </div>
+    </div>
+</body>
+</html>

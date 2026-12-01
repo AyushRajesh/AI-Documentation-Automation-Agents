@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Strategy & Plan: MA eCAS - Subscribable WFWs (MHFW-51878)</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #24292e;
+            background: #f6f8fa;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #0366d6;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #0366d6;
+        }
+        
+        h2 {
+            color: #24292e;
+            font-size: 2em;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e1e4e8;
+        }
+        
+        h3 {
+            color: #0366d6;
+            font-size: 1.5em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+        
+        .metadata {
+            background: #f6f8fa;
+            padding: 20px;
+            border-radius: 6px;
+            margin-bottom: 30px;
+            border-left: 4px solid #0366d6;
+        }
+        
+        .metadata p {
+            margin: 8px 0;
+        }
+        
+        .metadata strong {
+            color: #0366d6;
+            min-width: 180px;
+            display: inline-block;
+        }
+        
+        .objective {
+            background: #fff8dc;
+            border-left: 4px solid #ffa500;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        
+        .objective strong {
+            color: #ff8c00;
+        }
+        
+        .in-scope, .out-scope {
+            margin: 15px 0;
+        }
+        
+        .in-scope ul, .out-scope ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        
+        .in-scope li {
+            margin: 8px 0;
+            color: #22863a;
+        }
+        
+        .out-scope li {
+            margin: 8px 0;
+            color: #6a737d;
+        }
+        
+        .story-card {
+            background: #f6f8fa;
+            border: 1px solid #e1e4e8;
+            border-radius: 6px;
+            padding: 20px;
+            margin: 15px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .story-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+        
+        .story-card h4 {
+            color: #0366d6;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        
+        .story-card h4 a {
+            color: #0366d6;
+            text-decoration: none;
+        }
+        
+        .story-card h4 a:hover {
+            text-decoration: underline;
+        }
+        
+        .story-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 10px 0;
+            font-size: 0.9em;
+        }
+        
+        .story-meta span {
+            background: white;
+            padding: 4px 10px;
+            border-radius: 3px;
+            border: 1px solid #e1e4e8;
+        }
+        
+        .story-card ul {
+            margin: 10px 0 10px 20px;
+        }
+        
+        .story-card li {
+            margin: 5px 0;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+        }
+        
+        table th {
+            background: #0366d6;
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        table td {
+            padding: 12px;
+            border: 1px solid #e1e4e8;
+        }
+        
+        table tr:nth-child(even) {
+            background: #f6f8fa;
+        }
+        
+        table tr:hover {
+            background: #e6f2ff;
+        }
+        
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 3px;
+            font-size: 0.85em;
+            font-weight: 600;
+            margin-right: 5px;
+        }
+        
+        .badge-high {
+            background: #d73a49;
+            color: white;
+        }
+        
+        .badge-medium {
+            background: #ffa500;
+            color: white;
+        }
+        
+        .badge-low {
+            background: #28a745;
+            color: white;
+        }
+        
+        .badge-done {
+            background: #28a745;
+            color: white;
+        }
+        
+        .badge-inprogress {
+            background: #0366d6;
+            color: white;
+        }
+        
+        .badge-open {
+            background: #6a737d;
+            color: white;
+        }
+        
+        .checkmark {
+            color: #28a745;
+            font-weight: bold;
+        }
+        
+        .section-box {
+            background: #f6f8fa;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 15px 0;
+        }
+        
+        .section-box h4 {
+            color: #0366d6;
+            margin-bottom: 10px;
+        }
+        
+        .highlight-box {
+            background: #fff5e6;
+            border-left: 4px solid #ffa500;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        
+        .info-box {
+            background: #e6f7ff;
+            border-left: 4px solid #0366d6;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        
+        a {
+            color: #0366d6;
+            text-decoration: none;
+        }
+        
+        a:hover {
+            text-decoration: underline;
+        }
+        
+        ul {
+            margin: 10px 0 10px 20px;
+        }
+        
+        li {
+            margin: 5px 0;
+        }
+        
+        strong {
+            color: #24292e;
+        }
+        
+        .footer {
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #e1e4e8;
+            text-align: center;
+            color: #6a737d;
+            font-style: italic;
+        }
+        
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            
+            .container {
+                box-shadow: none;
+                padding: 20px;
+            }
+            
+            .story-card {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Test Strategy & Plan: MA eCAS - Subscribable WFWs</h1>
+        
+        <div class="metadata">
+            <p><strong>JIRA Epic:</strong> <a href="https://wellsky.atlassian.net/browse/MHFW-51878" target="_blank">MHFW-51878</a></p>
+            <p><strong>Sprint/Release:</strong> 9.0.2</p>
+            <p><strong>Plan Creation Date:</strong> December 31, 2025</p>
+            <p><strong>Status:</strong> <span class="badge badge-inprogress">In Progress</span></p>
+            <p><strong>Priority:</strong> <span class="badge badge-high">2 - High</span></p>
+            <p><strong>Epic Owner:</strong> Rubix Team</p>
+            <p><strong>QA Lead:</strong> QA Team</p>
+            <p><strong>Stories Count:</strong> 15 child stories (1 removed, 13 completed/closed, 1 in QA)</p>
+            <p><strong>Technology Stack:</strong> .NET Framework, C#, ASP.NET WebForms, Entity Framework 6.x, SQL Server, JavaScript/jQuery</p>
+            <p><strong>Estimated Test Effort:</strong> 15 stories × ~8-16 hours = 120-240 hours</p>
+        </div>
+
+        <h2>Test Objectives</h2>
+        
+        <div class="objective">
+            <p><strong>1. Validate subscription workflow functionality</strong> - Ensure system admins can create subscribable WFWs and provider users can subscribe/unsubscribe successfully with proper data persistence and UI feedback.</p>
+        </div>
+        
+        <div class="objective">
+            <p><strong>2. Ensure role-based access controls</strong> - Verify All Level Access users see all subscriptions while Program Level Access users see only their program's subscriptions, with accurate "# of Subscribed" counts based on security filtering.</p>
+        </div>
+        
+        <div class="objective">
+            <p><strong>3. Verify data integrity and audit trail</strong> - Confirm database changes (new tables, fields) are implemented correctly with history tracking, referential integrity, and proper default values.</p>
+        </div>
+
+        <h2>Scope</h2>
+        
+        <div class="in-scope">
+            <h3>In Scope:</h3>
+            <ul>
+                <li>WFW Setup database changes with <a href="https://wellsky.atlassian.net/browse/MHFW-51926" target="_blank">MHFW-51926</a> - new tables (TriggerEventTypeSubscription, TriggerEventTypeSubscriptionHistory), AllowSubscription field</li>
+                <li>UI enhancements with <a href="https://wellsky.atlassian.net/browse/MHFW-51927" target="_blank">MHFW-51927</a> - "Allow Subscriptions" and "# of Subscribed" columns in listview</li>
+                <li>WFW Edit page modifications with <a href="https://wellsky.atlassian.net/browse/MHFW-51929" target="_blank">MHFW-51929</a> and <a href="https://wellsky.atlassian.net/browse/MHFW-51930" target="_blank">MHFW-51930</a> - Description field, Allow Subscription dropdown</li>
+                <li>Subscribe/Unsubscribe functionality with <a href="https://wellsky.atlassian.net/browse/MHFW-51931" target="_blank">MHFW-51931</a>, <a href="https://wellsky.atlassian.net/browse/MHFW-52571" target="_blank">MHFW-52571</a>, <a href="https://wellsky.atlassian.net/browse/MHFW-52835" target="_blank">MHFW-52835</a> - grid selection and popup dialog workflows</li>
+                <li>Subscriptions sub-tab with <a href="https://wellsky.atlassian.net/browse/MHFW-51928" target="_blank">MHFW-51928</a> and <a href="https://wellsky.atlassian.net/browse/MHFW-52605" target="_blank">MHFW-52605</a> - filtered list of subscriptions by WFW</li>
+                <li>Tool menus and dialogs with <a href="https://wellsky.atlassian.net/browse/MHFW-52833" target="_blank">MHFW-52833</a> and <a href="https://wellsky.atlassian.net/browse/MHFW-52834" target="_blank">MHFW-52834</a> - Subscribe/Unsubscribe under Tools menu</li>
+                <li>Business logic validation with <a href="https://wellsky.atlassian.net/browse/MHFW-52915" target="_blank">MHFW-52915</a> - Allow Subscription restricted to 6 Chapter/Page combinations</li>
+                <li>Role-based filtering with <a href="https://wellsky.atlassian.net/browse/MHFW-52703" target="_blank">MHFW-52703</a> - All vs Program level access logic</li>
+                <li>Accessibility compliance (JAWS screen reader, Level Access scan)</li>
+                <li>Browser compatibility (Chrome, Firefox, Edge, IE11 if supported)</li>
+            </ul>
+        </div>
+        
+        <div class="out-scope">
+            <h3>Out of Scope:</h3>
+            <ul>
+                <li>WFW triggering logic end-to-end validation (deferred to <a href="https://wellsky.atlassian.net/browse/MHFW-52852" target="_blank">MHFW-52852</a> - Draft story in Sprint 241)</li>
+                <li>Migration of existing production data</li>
+                <li>Performance/load testing with high concurrent subscription operations</li>
+                <li>Third-party notification systems integration</li>
+                <li>Existing WFW functionality not modified by this epic</li>
+            </ul>
+        </div>
+
+        <h2>Test Approach & Strategy</h2>
+        
+        <div class="section-box">
+            <h4>Functional Testing:</h4>
+            <ul>
+                <li>Validate all acceptance criteria for 15 user stories through manual test execution</li>
+                <li>Focus on subscribe/unsubscribe workflows, UI updates, database CRUD operations</li>
+                <li>Manual testing: 70% (complex UI interactions, accessibility validation)</li>
+                <li>Automated testing: 30% (regression suite for role-based logic, listview columns)</li>
+            </ul>
+        </div>
+        
+        <div class="section-box">
+            <h4>Integration Testing:</h4>
+            <ul>
+                <li>Database integration: Verify TriggerEventTypeSubscription and History tables sync correctly with TriggerEventType table</li>
+                <li>Security integration: Validate VendorsWorkers table filtering for Program Level Access users</li>
+                <li>Stored procedure integration: Test p_WH_UserProgramFetchAll for program dropdown population</li>
+                <li>UI-to-database data flow: Ensure Subscribe/Unsubscribe actions persist correctly with accurate UserStamp/DateTimeStamp</li>
+            </ul>
+        </div>
+        
+        <div class="section-box">
+            <h4>Non-Functional Testing:</h4>
+            <ul>
+                <li><strong>Accessibility testing:</strong> JAWS screen reader compatibility for all new UI elements (Subscribe dialog, Subscriptions tab, listview columns), Level Access scan to identify violations, keyboard navigation for all workflows, aria-label validation</li>
+                <li><strong>Security testing:</strong> Role-based access enforcement (All Level vs Program Level), SQL injection prevention on Description field input, authorization checks for Subscribe/Unsubscribe operations</li>
+                <li><strong>Usability testing:</strong> User experience validation for subscription workflows, clear validation messages, intuitive UI placement of new columns/tabs</li>
+            </ul>
+        </div>
+        
+        <div class="section-box">
+            <h4>Regression Testing:</h4>
+            <ul>
+                <li>Existing WFW Setup functionality: Create, edit, delete WFWs unrelated to subscriptions</li>
+                <li>Existing listview operations: Sorting, filtering, custom column groups</li>
+                <li>Existing role-based access for non-subscription features</li>
+                <li>Automated regression suite execution: Nightly runs on QA-Latest</li>
+            </ul>
+        </div>
+        
+        <div class="section-box">
+            <h4>Exploratory Testing:</h4>
+            <p>4 hours per sprint (Sprints 239-241) focused on edge cases: duplicate subscription attempts, rapid subscribe/unsubscribe toggling, boundary testing for 500-char Description field, Chapter/Page combination validation</p>
+        </div>
+
+        <h2>Automation Strategy</h2>
+        
+        <div class="info-box">
+            <p><strong>Automation Feasibility:</strong> Medium</p>
+        </div>
+        
+        <div class="section-box">
+            <h4>Tools & Frameworks:</h4>
+            <ul>
+                <li>UI Automation: Selenium WebDriver (existing framework in workspace)</li>
+                <li>Unit Testing: NUnit (existing in Core/HarmonyXSIT)</li>
+                <li>Database Testing: SQL scripts + C# unit tests</li>
+                <li>Accessibility: Level Access automated scan</li>
+            </ul>
+        </div>
+        
+        <div class="section-box">
+            <h4>Automation Scope:</h4>
+            <ul>
+                <li>Role-based "# of Subscribed" calculations (<a href="https://wellsky.atlassian.net/browse/MHFW-53079" target="_blank">MHFW-53079</a>): 8-12 automated test cases for All vs Program level counts</li>
+                <li>Subscribe/Unsubscribe regression tests: 15-20 test cases covering grid selection and popup workflows</li>
+                <li>Database validation: 10 automated scripts for table constraints, default values, history tracking</li>
+                <li>Total automated coverage: ~35-42 test cases</li>
+            </ul>
+        </div>
+        
+        <div class="section-box">
+            <h4>CI/CD Integration:</h4>
+            <ul>
+                <li>Test execution on PR merge to development branch (azure-pipelines.yml)</li>
+                <li>Automated regression suite runs nightly on QA-Latest environment</li>
+                <li>Test results published to Azure DevOps Test Plans</li>
+                <li>Quality gate: >90% pass rate required for deployment to QA</li>
+            </ul>
+        </div>
+
+        <h2>User Stories & Acceptance Criteria</h2>
+        
+        <div class="story-card">
+            <h4>1. <a href="https://wellsky.atlassian.net/browse/MHFW-51926" target="_blank">Story #51926: Subscribable WFW: Database Changes</a></h4>
+            <div class="story-meta">
+                <span><strong>Status:</strong> <span class="badge badge-done">Closed</span></span>
+                <span><strong>Priority:</strong> <span class="badge badge-high">High</span></span>
+                <span><strong>Test Type:</strong> Database/Backend validation</span>
+                <span><strong>Effort:</strong> 8 hours</span>
+            </div>
+            <p><strong>Acceptance Criteria:</strong></p>
+            <ul>
+                <li><span class="checkmark">✓</span> TriggerEventTypeSubscription table created with fields: WFWSubscriptionID (PK), TriggerEventTypeID (FK), VendorID (FK), Status (varchar), UserStamp, DateTimeStamp</li>
+                <li><span class="checkmark">✓</span> TriggerEventTypeSubscriptionHistory table auto-created via script with matching schema</li>
+                <li><span class="checkmark">✓</span> AllowSubscription field added to TriggerEventType table (varchar 100, NOT NULL, DEFAULT "No")</li>
+                <li><span class="checkmark">✓</span> All existing TriggerEventType records default AllowSubscription = "No"</li>
+            </ul>
+        </div>
+        
+        <div class="story-card">
+            <h4>2. <a href="https://wellsky.atlassian.net/browse/MHFW-51927" target="_blank">Story #51927: Add "Allow Subscriptions" and "# of Subscribed" Columns</a></h4>
+            <div class="story-meta">
+                <span><strong>Status:</strong> <span class="badge badge-done">Done</span></span>
+                <span><strong>Priority:</strong> <span class="badge badge-high">High</span></span>
+                <span><strong>Test Type:</strong> UI/Integration</span>
+                <span><strong>Effort:</strong> 12 hours</span>
+            </div>
+            <p><strong>Acceptance Criteria:</strong></p>
+            <ul>
+                <li><span class="checkmark">✓</span> "Allow Subscriptions" column added to WFW Setup listview, pulling from TriggerEventType.AllowSubscription field</li>
+                <li><span class="checkmark">✓</span> "# of Subscribed" column added with role-based count logic: All Level Access counts all Status=Subscribed records, Program Level Access counts only matching VendorID where Status=Subscribed</li>
+                <li><span class="checkmark">✓</span> Both columns default visible in HMS group, hidden in custom groups</li>
+            </ul>
+            <p><em>Note: AC #3-4 deferred to automation <a href="https://wellsky.atlassian.net/browse/MHFW-53079" target="_blank">MHFW-53079</a></em></p>
+        </div>
+        
+        <div class="story-card">
+            <h4>3. <a href="https://wellsky.atlassian.net/browse/MHFW-51929" target="_blank">Story #51929: Add Description Field to WFW Edit Page</a></h4>
+            <div class="story-meta">
+                <span><strong>Status:</strong> <span class="badge badge-done">Done</span></span>
+                <span><strong>Priority:</strong> <span class="badge badge-high">High</span></span>
+                <span><strong>Test Type:</strong> UI/Business Logic</span>
+                <span><strong>Effort:</strong> 6 hours</span>
+            </div>
+            <p><strong>Acceptance Criteria:</strong></p>
+            <ul>
+                <li><span class="checkmark">✓</span> Description field added as rich text editor with 500-character limit</li>
+                <li><span class="checkmark">✓</span> Field displays only when AllowSubscription = "Yes"</li>
+                <li><span class="checkmark">✓</span> Field visible only to All Level Access roles, hidden for Program Level Access</li>
+            </ul>
+        </div>
+        
+        <div class="story-card">
+            <h4>4. <a href="https://wellsky.atlassian.net/browse/MHFW-51930" target="_blank">Story #51930: Add Allow Subscription Dropdown</a></h4>
+            <div class="story-meta">
+                <span><strong>Status:</strong> <span class="badge badge-done">Done</span></span>
+                <span><strong>Priority:</strong> <span class="badge badge-high">High</span></span>
+                <span><strong>Test Type:</strong> UI/Business Logic</span>
+                <span><strong>Effort:</strong> 10 hours</span>
+            </div>
+            <p><strong>Acceptance Criteria:</strong></p>
+            <ul>
+                <li><span class="checkmark">✓</span> "Allow Subscription" dropdown added (values: Yes/No) on WFW Edit page</li>
+                <li><span class="checkmark">✓</span> Dropdown enabled only when Event Type = Wizard</li>
+                <li><span class="checkmark">✓</span> Dropdown enabled only for 6 Chapter/Page combinations: Intake, Client, Services, Activity, Provider, Outcomes</li>
+            </ul>
+        </div>
+        
+        <div class="story-card">
+            <h4>5. <a href="https://wellsky.atlassian.net/browse/MHFW-51931" target="_blank">Story #51931: Subscribe Functionality without Popup</a></h4>
+            <div class="story-meta">
+                <span><strong>Status:</strong> <span class="badge badge-done">Done</span></span>
+                <span><strong>Priority:</strong> <span class="badge badge-high">High</span></span>
+                <span><strong>Test Type:</strong> Integration/Functional</span>
+                <span><strong>Effort:</strong> 16 hours</span>
+            </div>
+            <p><strong>Acceptance Criteria:</strong></p>
+            <ul>
+                <li><span class="checkmark">✓</span> When user selects record(s) in grid and clicks Subscribe: Update Status to "Subscribed" in TriggerEventTypeSubscription table</li>
+                <li><span class="checkmark">✓</span> Display success message: "[Program Name] subscribed to [WFW Name]"</li>
+                <li><span class="checkmark">✓</span> Refresh listview to show updated "# of Subscribed" count</li>
+                <li><span class="checkmark">✓</span> Validation: Cannot subscribe already subscribed program (show error message)</li>
+            </ul>
+        </div>
+
+        <div class="story-card">
+            <h4>6. <a href="https://wellsky.atlassian.net/browse/MHFW-52834" target="_blank">Story #52834: Creation of Subscription Dialog Popup (UI)</a></h4>
+            <div class="story-meta">
+                <span><strong>Status:</strong> <span class="badge badge-inprogress">In QA</span></span>
+                <span><strong>Priority:</strong> <span class="badge badge-high">High</span></span>
+                <span><strong>Test Type:</strong> UI/Accessibility</span>
+                <span><strong>Effort:</strong> 14 hours</span>
+            </div>
+            <p><strong>Acceptance Criteria:</strong></p>
+            <ul>
+                <li><span class="checkmark">✓</span> Create modal dialog with Program dropdown (ctlProgramDropdown, SearchType=All)</li>
+                <li><span class="checkmark">✓</span> Add Save and Cancel buttons to dialog</li>
+                <li><span class="checkmark">✓</span> Accessibility compliant: JAWS screen reader compatible, aria-labels on all elements, keyboard navigation, Level Access scan passes</li>
+            </ul>
+            <p><em>Note: JAWs issues carried to Sprint 240</em></p>
+        </div>
+
+        <h2>Risk Assessment & Mitigation</h2>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Risk</th>
+                    <th>Impact</th>
+                    <th>Probability</th>
+                    <th>Severity</th>
+                    <th>Mitigation Strategy</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Accessibility compliance failures (JAWS incompatibility)</td>
+                    <td>High</td>
+                    <td>Medium</td>
+                    <td><span class="badge badge-high">P1</span></td>
+                    <td>Early JAWS testing in Sprint 239, Level Access scan for MHFW-52834, aria-label validation, dedicated accessibility testing hours</td>
+                </tr>
+                <tr>
+                    <td>Role-based access logic errors (All vs Program Level)</td>
+                    <td>High</td>
+                    <td>Medium</td>
+                    <td><span class="badge badge-high">P1</span></td>
+                    <td>Comprehensive test matrix for all security combinations, VendorsWorkers table data validation, automated regression tests (MHFW-53079)</td>
+                </tr>
+                <tr>
+                    <td>Database referential integrity issues with FK constraints</td>
+                    <td>Medium</td>
+                    <td>Low</td>
+                    <td><span class="badge badge-medium">P2</span></td>
+                    <td>Database schema review, FK constraint testing, orphaned record validation, history table sync verification</td>
+                </tr>
+                <tr>
+                    <td>Performance degradation with large subscription counts</td>
+                    <td>Medium</td>
+                    <td>Low</td>
+                    <td><span class="badge badge-medium">P2</span></td>
+                    <td>Baseline performance metrics on listview queries with 1000+ subscription records, index optimization on TriggerEventTypeSubscription table</td>
+                </tr>
+                <tr>
+                    <td>UI/UX confusion with Subscribe/Unsubscribe workflows</td>
+                    <td>Medium</td>
+                    <td>Medium</td>
+                    <td><span class="badge badge-medium">P2</span></td>
+                    <td>Usability testing with stakeholder demo, clear validation messages, consistent UI placement, tooltips for clarity</td>
+                </tr>
+                <tr>
+                    <td>Data migration issues for existing WFWs</td>
+                    <td>Low</td>
+                    <td>Low</td>
+                    <td><span class="badge badge-low">P3</span></td>
+                    <td>All existing WFWs default to AllowSubscription="No" (safe default), no data migration required</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Test Schedule & Milestones</h2>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Milestone</th>
+                    <th>Target Date</th>
+                    <th>Owner</th>
+                    <th>Description</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Test Planning Complete</td>
+                    <td>Dec 31, 2025</td>
+                    <td>QA Lead</td>
+                    <td>Test strategy document finalized</td>
+                </tr>
+                <tr>
+                    <td>Database Testing Complete</td>
+                    <td>Sprint 236 (Nov 2025)</td>
+                    <td>QA Team</td>
+                    <td>MHFW-51926 validated</td>
+                </tr>
+                <tr>
+                    <td>UI Column Testing Complete</td>
+                    <td>Sprint 238-239 (Dec 2025)</td>
+                    <td>QA Team</td>
+                    <td>MHFW-51927, MHFW-51929, MHFW-51930</td>
+                </tr>
+                <tr>
+                    <td>Subscribe/Unsubscribe Testing Complete</td>
+                    <td>Sprint 237-239</td>
+                    <td>QA Team</td>
+                    <td>MHFW-51931, MHFW-52571, MHFW-52833</td>
+                </tr>
+                <tr>
+                    <td>Accessibility Testing In Progress</td>
+                    <td>Sprint 239-240 (Current)</td>
+                    <td>QA Team</td>
+                    <td>MHFW-52834 JAWS testing</td>
+                </tr>
+                <tr>
+                    <td>Sprint 240 Release (9.0.2)</td>
+                    <td>Feb 2026</td>
+                    <td>Product Owner</td>
+                    <td>Production deployment approval</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>Related Links</h2>
+        
+        <div class="section-box">
+            <ul>
+                <li>Epic: <a href="https://wellsky.atlassian.net/browse/MHFW-51878" target="_blank">MHFW-51878 - MA eCAS - Subscribable WFWs</a></li>
+                <li>Parent Initiative: <a href="https://wellsky.atlassian.net/browse/MHFW-50907" target="_blank">MHFW-50907 - MA eCAS Phase 2</a></li>
+                <li>Child Stories: 15 stories (13 Done/Closed, 1 In QA, 1 Open)</li>
+                <li>Code Repository: c:\Github\HSS.HS.HumanServices-latest</li>
+                <li>Database Scripts: Core/Database/902003.sql, Metadata9020018_MHFW-52833.sql</li>
+                <li>CI/CD Pipeline: azure-pipelines.yml</li>
+                <li>Test Environment: hssdevqa-load.wellsky.com/qa-latest-01</li>
+            </ul>
+        </div>
+
+        <div class="footer">
+            <p>Generated for AI Agent Innovators Challenge 2025</p>
+            <p>Document Created: December 31, 2025</p>
+        </div>
+    </div>
+</body>
+</html>
