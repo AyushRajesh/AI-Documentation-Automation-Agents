@@ -88,7 +88,6 @@ Design decisions shared by both agents:
 ├── <Agent> Setup Guide.md    # prerequisites, setup, usage, troubleshooting, FAQ
 ├── mcp.json                  # MCP server configuration (Atlassian + GitHub)
 ├── Output of demo/           # sample generated document (HTML)
-└── Demo video/               # recorded walkthrough
 ```
 
 ## Setup (short version)
